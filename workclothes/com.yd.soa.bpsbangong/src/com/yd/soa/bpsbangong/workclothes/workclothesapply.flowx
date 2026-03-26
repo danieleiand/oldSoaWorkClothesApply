@@ -1,0 +1,626 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<process:tPageFlow xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:model="http://com.primeton.emf.core" xmlns:process="http://primeton.com/emf/core/process" name="workclothesapply.flowx" detailDescription="" demonstration="" urls="" gridVisibility="false" rulerVisibility="true" snapToGeometry="true" productVersion="6.1" state="stateless">
+  <nodes xsi:type="process:tAssign" description="" id="assign1" name="赋值1" displayName="赋值" collapsed="false" type="assign">
+    <sourceConnections xsi:type="process:tLink" id="link20" name="link20" displayName="link2" isDefault="true" type="transition">
+      <sourceNode>assign1</sourceNode>
+      <targetNode>end3</targetNode>
+    </sourceConnections>
+    <targetConnections>link19</targetConnections>
+    <location x="1149" y="291"/>
+    <size height="28" width="28"/>
+    <nodeLabel>assign1label</nodeLabel>
+    <process:copy>
+      <process:from type="literal" pattern="reference">&quot;工作服申领流程发起失败：有异常发生，请联系体系管理组！&quot;</process:from>
+      <process:to type="query">message</process:to>
+    </process:copy>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="assign1label" name="label" nodeType="label">
+    <location x="1147" y="327"/>
+    <figSize height="17" width="32"/>
+    <node>assign1</node>
+  </nodes>
+  <nodes xsi:type="process:tEnd" description="" id="end3" name="error" displayName="结束" collapsed="false" type="end" contextPath="" method="forward" uri="/ydsoacomm/error.jsp">
+    <targetConnections>link12</targetConnections>
+    <targetConnections>link7</targetConnections>
+    <targetConnections>link20</targetConnections>
+    <location x="1016" y="391"/>
+    <size height="28" width="28"/>
+    <nodeLabel>end3label</nodeLabel>
+    <process:inputVariables/>
+    <process:returns/>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="end3label" name="label" nodeType="label">
+    <location x="1015" y="427"/>
+    <figSize height="17" width="31"/>
+    <node>end3</node>
+  </nodes>
+  <nodes xsi:type="process:tSwitch" description="" id="switch0" name="空操作" displayName="空操作" collapsed="false" type="switch">
+    <sourceConnections xsi:type="process:tLink" id="link31" name="link31" displayName="连接线" isDefault="true" type="transition">
+      <sourceNode>switch0</sourceNode>
+      <targetNode>invokeService0</targetNode>
+    </sourceConnections>
+    <targetConnections>link5</targetConnections>
+    <location x="80" y="339"/>
+    <size height="28" width="28"/>
+    <nodeLabel>switch0label</nodeLabel>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="switch0label" name="label" nodeType="label">
+    <location x="76" y="375"/>
+    <figSize height="17" width="37"/>
+    <node>switch0</node>
+  </nodes>
+  <nodes xsi:type="process:tAssign" description="" id="assign7" name="设置公用值" displayName="赋值" collapsed="false" type="assign">
+    <sourceConnections xsi:type="process:tLink" description="" id="link6" name="link6" displayName="link5" isDefault="true" type="transition">
+      <sourceNode>assign7</sourceNode>
+      <targetNode>subprocess2</targetNode>
+      <process:transitionCondition>
+        <process:complexCondition>
+          <process:code>true</process:code>
+        </process:complexCondition>
+      </process:transitionCondition>
+    </sourceConnections>
+    <targetConnections>link28</targetConnections>
+    <targetConnections>link2</targetConnections>
+    <location x="905" y="200"/>
+    <size height="28" width="28"/>
+    <nodeLabel>assign7label</nodeLabel>
+    <process:copy>
+      <process:from type="expression" pattern="reference">temp+1</process:from>
+      <process:to type="query">f:version</process:to>
+    </process:copy>
+    <process:copy>
+      <process:from type="literal" pattern="reference">com.yd.soa.bpsbangong.workclothes.approveworkcloth.flow</process:from>
+      <process:to type="query">processcomm/approvesubmitUrl</process:to>
+    </process:copy>
+    <process:copy>
+      <process:from type="literal" pattern="reference">com.yd.soa.bpsbangong.workclothes.workclothdata.YdBgWorkclothes</process:from>
+      <process:to type="query">processcomm/entitypath</process:to>
+    </process:copy>
+    <process:copy>
+      <process:from type="literal" pattern="reference">bpsbangong/workclothes/view.jsp</process:from>
+      <process:to type="query">processcomm/viewurl</process:to>
+    </process:copy>
+    <process:copy>
+      <process:from type="literal" pattern="reference">auditComm/notautocommitdefids</process:from>
+      <process:to type="query">xpath[1]</process:to>
+    </process:copy>
+    <process:copy>
+      <process:from type="literal" pattern="reference">end,YD_DQ_ZHGLY,YD_ZZ_ZZZFZR_Activity,YD_ZB_XZGFTJY1,YD_ZB_XZGFTJY2,YD_ZB_CKGLZSH,YD_ZB_CKGLZSSHFB,YD_ZB_CKGLZFHY,YD_ZB_SHR,YD_ZB_XZGFTJY3,</process:from>
+      <process:to type="query">reladate[1]</process:to>
+    </process:copy>
+    <process:copy>
+      <process:from type="literal" pattern="reference">processcomm</process:from>
+      <process:to type="query">xpath[2]</process:to>
+    </process:copy>
+    <process:copy>
+      <process:from type="query" pattern="reference">processcomm</process:from>
+      <process:to type="query">reladate[2]</process:to>
+    </process:copy>
+    <process:copy>
+      <process:from type="query" pattern="reference">f:RELATIONID</process:from>
+      <process:to type="query">oaapplyinfo/RELATIONID</process:to>
+    </process:copy>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="assign7label" name="label" nodeType="label">
+    <location x="889" y="236"/>
+    <figSize height="17" width="61"/>
+    <node>assign7</node>
+  </nodes>
+  <nodes xsi:type="process:tSubprocess" description="" id="subprocess1" name="调用公用逻辑得到业务申请信息" displayName="beforeapply" collapsed="false" type="subprocess">
+    <sourceConnections xsi:type="process:tLink" id="link13" name="link13" displayName="link9" isDefault="true" type="transition">
+      <sourceNode>subprocess1</sourceNode>
+      <targetNode>subprocess12</targetNode>
+      <process:transitionCondition/>
+    </sourceConnections>
+    <sourceConnections xsi:type="process:tLink" description="" id="link14" name="link14" displayName="link10" type="transition">
+      <sourceNode>subprocess1</sourceNode>
+      <targetNode>assign5</targetNode>
+      <process:transitionCondition>
+        <process:simpleCondition operator="NOTNULLANDEMPTY">
+          <process:leftOperand type="query">processInstID</process:leftOperand>
+          <process:rightOperand type="literal">1</process:rightOperand>
+        </process:simpleCondition>
+      </process:transitionCondition>
+    </sourceConnections>
+    <targetConnections>link9</targetConnections>
+    <location x="335" y="200"/>
+    <size height="27" width="27"/>
+    <nodeLabel>subprocess1label</nodeLabel>
+    <process:flow index="0" varArgs="false">
+      <process:partner type="literal">com.yd.soa.bpsclient.comm.beforeapply.beforeapply</process:partner>
+      <process:inputVariables>
+        <process:inputVariable id="0" name="applyobject" type="query" value="commonj.sdo.DataObject" valueType="Java" pattern="reference">ydbgworkcloth</process:inputVariable>
+        <process:inputVariable id="1" name="topicPfname" type="literal" value="String" valueType="Primitive" pattern="reference">com.yd.soa.bpsbangong.workclothes.workclothesapply</process:inputVariable>
+        <process:inputVariable id="2" name="processInstID" type="query" value="String" valueType="Primitive" pattern="reference">processInstID</process:inputVariable>
+      </process:inputVariables>
+      <process:outputVariables>
+        <process:outputVariable id="0" name="helptopic" type="query" value="com.yd.soa.bpsclient.comm.comm.YdBpsHleptopic" valueType="DataObject">helptopic</process:outputVariable>
+        <process:outputVariable id="1" name="relationId" type="query" value="String" valueType="Primitive">relationId</process:outputVariable>
+        <process:outputVariable id="2" name="fileList" type="query" value="com.yd.soa.bpsclient.comm.comm.AT_FILEUPLOAD[]" valueType="DataObject">fileList</process:outputVariable>
+        <process:outputVariable id="3" name="applyobject" type="query" value="commonj.sdo.DataObject" valueType="Java">ydbgworkcloth</process:outputVariable>
+        <process:outputVariable id="4" name="emp" type="query" value="com.yd.soa.comm.org.org.OmOrgPosiEmpDetail" valueType="DataObject">emp</process:outputVariable>
+      </process:outputVariables>
+    </process:flow>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="subprocess1label" name="label" nodeType="label">
+    <location x="264" y="235"/>
+    <figSize height="17" width="169"/>
+    <node>subprocess1</node>
+  </nodes>
+  <nodes xsi:type="process:tAssign" description="" id="assign2" name="赋值3" displayName="赋值" collapsed="false" type="assign">
+    <sourceConnections xsi:type="process:tLink" id="link12" name="link12" displayName="link16" isDefault="true" type="transition">
+      <sourceNode>assign2</sourceNode>
+      <targetNode>end3</targetNode>
+    </sourceConnections>
+    <targetConnections>link18</targetConnections>
+    <location x="1015" y="291"/>
+    <size height="28" width="28"/>
+    <nodeLabel>assign2label</nodeLabel>
+    <process:copy>
+      <process:from type="literal" pattern="reference">&quot;工作服申领流程发起失败：找不到下一节点参与者，请联系体系管理组！&quot;</process:from>
+      <process:to type="query">message</process:to>
+    </process:copy>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="assign2label" name="label" nodeType="label">
+    <location x="1013" y="327"/>
+    <figSize height="17" width="32"/>
+    <node>assign2</node>
+  </nodes>
+  <nodes xsi:type="process:tEnd" description="" id="end1" name="结束" displayName="结束" collapsed="false" nodeType="common" type="end" contextPath="" method="forward" uri="/comm/common/jsp/commToWorkList.jsp">
+    <targetConnections>link26</targetConnections>
+    <location x="1263" y="200"/>
+    <size height="28" width="28"/>
+    <nodeLabel>end1label</nodeLabel>
+    <process:inputVariables/>
+    <process:returns/>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="end1label" name="label" nodeType="label">
+    <location x="1265" y="236"/>
+    <figSize height="17" width="25"/>
+    <node>end1</node>
+  </nodes>
+  <nodes xsi:type="process:tAssign" description="" id="assign6" name="赋值6" displayName="赋值" collapsed="false" type="assign">
+    <sourceConnections xsi:type="process:tLink" id="link7" name="link7" displayName="link18" isDefault="true" type="transition">
+      <sourceNode>assign6</sourceNode>
+      <targetNode>end3</targetNode>
+    </sourceConnections>
+    <targetConnections>link3</targetConnections>
+    <location x="905" y="291"/>
+    <size height="28" width="28"/>
+    <nodeLabel>assign6label</nodeLabel>
+    <process:copy>
+      <process:from type="literal" pattern="reference">&quot;流程已经提交不可重复提交&quot;</process:from>
+      <process:to type="query">message</process:to>
+    </process:copy>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="assign6label" name="label" nodeType="label">
+    <location x="903" y="327"/>
+    <figSize height="17" width="32"/>
+    <node>assign6</node>
+  </nodes>
+  <nodes xsi:type="process:tAssign" description="" id="assign4" name="赋值2" displayName="赋值" collapsed="false" type="assign">
+    <sourceConnections xsi:type="process:tLink" id="link9" name="link9" displayName="link19" isDefault="true" type="transition">
+      <sourceNode>assign4</sourceNode>
+      <targetNode>subprocess1</targetNode>
+      <process:transitionCondition/>
+    </sourceConnections>
+    <targetConnections>link4</targetConnections>
+    <location x="200" y="200"/>
+    <size height="28" width="28"/>
+    <nodeLabel>assign4label</nodeLabel>
+    <process:copy>
+      <process:from type="expression" pattern="reference">new java.util.Date().getTime()</process:from>
+      <process:to type="query">f:version</process:to>
+    </process:copy>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="assign4label" name="label" nodeType="label">
+    <location x="198" y="236"/>
+    <figSize height="17" width="32"/>
+    <node>assign4</node>
+  </nodes>
+  <nodes xsi:type="process:tAssign" description="" id="assign3" name="赋值4" displayName="赋值" collapsed="false" type="assign">
+    <sourceConnections xsi:type="process:tLink" description="" id="link3" name="link3" displayName="link15" isDefault="false" type="transition">
+      <sourceNode>assign3</sourceNode>
+      <targetNode>assign6</targetNode>
+      <process:transitionCondition>
+        <process:simpleCondition operator="NE">
+          <process:leftOperand type="query">f:version</process:leftOperand>
+          <process:rightOperand type="query">clock</process:rightOperand>
+        </process:simpleCondition>
+      </process:transitionCondition>
+    </sourceConnections>
+    <sourceConnections xsi:type="process:tLink" description="" id="link2" name="link2" displayName="link14" isDefault="true" type="transition">
+      <sourceNode>assign3</sourceNode>
+      <targetNode>assign7</targetNode>
+      <process:transitionCondition>
+        <process:simpleCondition operator="EQ">
+          <process:leftOperand type="query"/>
+          <process:rightOperand type="literal">1</process:rightOperand>
+        </process:simpleCondition>
+      </process:transitionCondition>
+    </sourceConnections>
+    <sourceConnections xsi:type="process:tLink" description="" id="link27" name="link27" displayName="连接线" type="transition">
+      <sourceNode>assign3</sourceNode>
+      <targetNode>assign8</targetNode>
+      <process:transitionCondition>
+        <process:simpleCondition operator="NOTNULLANDEMPTY">
+          <process:leftOperand type="query">oaapplyinfo/RELATIONID</process:leftOperand>
+          <process:rightOperand type="literal">1</process:rightOperand>
+        </process:simpleCondition>
+      </process:transitionCondition>
+    </sourceConnections>
+    <targetConnections>link10</targetConnections>
+    <location x="802" y="200"/>
+    <size height="28" width="28"/>
+    <nodeLabel>assign3label</nodeLabel>
+    <process:copy>
+      <process:from type="query" pattern="reference">ydbgworkcloth/processinstid</process:from>
+      <process:to type="query">processInstID</process:to>
+    </process:copy>
+    <process:copy>
+      <process:from type="query" pattern="reference">f:version</process:from>
+      <process:to type="query">temp</process:to>
+    </process:copy>
+    <process:copy>
+      <process:from type="literal" pattern="reference">3</process:from>
+      <process:to type="query">oaapplyinfo/APPCATE</process:to>
+    </process:copy>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="assign3label" name="label" nodeType="label">
+    <location x="800" y="236"/>
+    <figSize height="17" width="32"/>
+    <node>assign3</node>
+  </nodes>
+  <nodes xsi:type="process:tView" description="" id="view0" name="申请单页面" displayName="input.jsp" collapsed="false" type="view" contextPath="" contributionName="com.yd.soa.bpspersonel" method="forward" uri="/bpsbangong/workclothes/input.jsp" variableUri="false">
+    <sourceConnections xsi:type="process:tActionLink" description="" id="link10" name="link10" displayName="link13" lineType="reference" isDefault="true" type="action" actionName="save" dataConvertClass="">
+      <sourceNode>view0</sourceNode>
+      <targetNode>assign3</targetNode>
+      <process:validateRules errorPage="" onError="default"/>
+      <process:inputParameters>
+        <process:parameter description="工作服申请实体" historyStateLocation="client" isArray="false" modelType="com.yd.soa.bpsbangong.workclothes.workclothdata.YdBgWorkclothes" name="ydbgworkcloth"/>
+        <process:parameter description="工作项ID" historyStateLocation="client" isArray="false" name="workItemID" primitiveType="String"/>
+        <process:parameter description="流程实例ID" historyStateLocation="client" isArray="false" name="processInstID" primitiveType="String"/>
+        <process:parameter description="" historyStateLocation="client" isArray="false" modelType="com.yd.soa.bpsclient.comm.comm.OA_APPLYINFO" name="oaapplyinfo"/>
+        <process:parameter description="" historyStateLocation="client" isArray="false" name="clock" primitiveType="Long"/>
+        <process:parameter description="" historyStateLocation="client" isArray="false" name="temp" primitiveType="Long"/>
+        <process:parameter description="" historyStateLocation="client" isArray="false" name="message" primitiveType="String"/>
+        <process:parameter description="" historyStateLocation="client" isArray="false" modelType="com.yd.soa.bpsclient.comm.auditcomm.ProcessComm" name="processcomm"/>
+        <process:parameter description="" historyStateLocation="client" isArray="true" name="xpath" primitiveType="String"/>
+        <process:parameter anyType="java.lang.Object" description="" historyStateLocation="client" isArray="true" name="reladate"/>
+        <process:parameter description="" historyStateLocation="client" isArray="false" name="saveflag" primitiveType="String"/>
+        <process:parameter description="1,暂存。2,提交" historyStateLocation="client" isArray="false" name="op" primitiveType="String"/>
+      </process:inputParameters>
+    </sourceConnections>
+    <targetConnections>link11</targetConnections>
+    <location x="705" y="200"/>
+    <size height="28" width="22"/>
+    <nodeLabel>view0label</nodeLabel>
+    <process:inputParameters/>
+    <process:outputVariables/>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="view0label" name="label" nodeType="label">
+    <location x="686" y="236"/>
+    <figSize height="17" width="61"/>
+    <node>view0</node>
+  </nodes>
+  <nodes xsi:type="process:tStart" id="start0" name="开始" displayName="开始" collapsed="false" nodeType="common" type="start">
+    <sourceConnections xsi:type="process:tActionLink" description="" id="link4" name="link4" displayName="link11" lineType="reference" isDefault="true" type="action" actionName="action0" dataConvertClass="">
+      <sourceNode>start0</sourceNode>
+      <targetNode>assign4</targetNode>
+      <process:validateRules errorPage="" onError="default"/>
+      <process:inputParameters>
+        <process:parameter description="工作项id" historyStateLocation="client" isArray="false" name="workItemID" primitiveType="String"/>
+        <process:parameter description="流程实例id" historyStateLocation="client" isArray="false" name="processInstID" primitiveType="String"/>
+        <process:parameter description="" historyStateLocation="client" isArray="false" name="clock" primitiveType="Long"/>
+        <process:parameter description="工作服申请实体" historyStateLocation="client" isArray="false" modelType="com.yd.soa.bpsbangong.workclothes.workclothdata.YdBgWorkclothes" name="ydbgworkcloth"/>
+        <process:parameter description="" historyStateLocation="client" isArray="false" modelType="com.yd.soa.comm.org.org.OmOrganization" name="org"/>
+      </process:inputParameters>
+    </sourceConnections>
+    <sourceConnections xsi:type="process:tActionLink" description="" id="link5" name="link5" displayName="link12" lineType="reference" type="action" actionName="detail" dataConvertClass="">
+      <sourceNode>start0</sourceNode>
+      <targetNode>switch0</targetNode>
+      <process:validateRules errorPage="" onError="default"/>
+      <process:inputParameters>
+        <process:parameter description="" historyStateLocation="client" isArray="false" name="viewurl" primitiveType="String"/>
+        <process:parameter description="流程实例ID" historyStateLocation="client" isArray="false" name="processInstID" primitiveType="String"/>
+        <process:parameter description="" historyStateLocation="client" isArray="false" name="type" primitiveType="String"/>
+        <process:parameter description="活动定义ID" historyStateLocation="client" isArray="false" name="activityInstID" primitiveType="String"/>
+        <process:parameter description="调用URL" historyStateLocation="client" isArray="false" name="actionUrl" primitiveType="String"/>
+        <process:parameter description="活动定义ID" historyStateLocation="client" isArray="false" name="activityDefID" primitiveType="String"/>
+        <process:parameter description="申请单号" historyStateLocation="client" isArray="false" name="applyNo" primitiveType="String"/>
+        <process:parameter description="流程定义名称" historyStateLocation="client" isArray="false" name="activityDefName" primitiveType="String"/>
+        <process:parameter description="流程定义id" historyStateLocation="client" isArray="false" name="processDefName" primitiveType="String"/>
+        <process:parameter description="审批信息实体" historyStateLocation="client" isArray="false" modelType="com.yd.soa.bpsclient.comm.comm.OA_APPROVALINFO" name="oaapprovalinfo"/>
+        <process:parameter description="流程公共对象" historyStateLocation="client" isArray="false" modelType="com.yd.soa.bpsclient.comm.auditcomm.ProcessComm" name="processComm"/>
+      </process:inputParameters>
+    </sourceConnections>
+    <location x="80" y="200"/>
+    <size height="28" width="28"/>
+    <nodeLabel>start0label</nodeLabel>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="start0label" name="label" nodeType="label">
+    <location x="82" y="236"/>
+    <figSize height="17" width="25"/>
+    <node>start0</node>
+  </nodes>
+  <nodes xsi:type="process:tAssign" description="" id="assign5" name="赋值5" displayName="赋值" collapsed="false" type="assign">
+    <sourceConnections xsi:type="process:tLink" id="link16" name="link16" displayName="link21" isDefault="true" type="transition">
+      <sourceNode>assign5</sourceNode>
+      <targetNode>assign0</targetNode>
+    </sourceConnections>
+    <targetConnections>link14</targetConnections>
+    <location x="336" y="275"/>
+    <size height="28" width="28"/>
+    <nodeLabel>assign5label</nodeLabel>
+    <process:copy>
+      <process:from type="query" pattern="reference">processInstID</process:from>
+      <process:to type="query">ydbgworkcloth/processinstid</process:to>
+    </process:copy>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="assign5label" name="label" nodeType="label">
+    <location x="334" y="311"/>
+    <figSize height="17" width="32"/>
+    <node>assign5</node>
+  </nodes>
+  <nodes xsi:type="process:tSubprocess" description="" id="subprocess2" name="启动流程" displayName="startprocess" type="subprocess">
+    <sourceConnections xsi:type="process:tLink" description="" id="link18" name="link18" displayName="link6" isDefault="false" type="transition">
+      <sourceNode>subprocess2</sourceNode>
+      <targetNode>assign2</targetNode>
+      <process:transitionCondition>
+        <process:simpleCondition operator="EQ">
+          <process:leftOperand type="query">saveflag</process:leftOperand>
+          <process:rightOperand type="literal">5</process:rightOperand>
+        </process:simpleCondition>
+      </process:transitionCondition>
+    </sourceConnections>
+    <sourceConnections xsi:type="process:tLink" description="" id="link19" name="link19" displayName="link8" isDefault="true" type="transition">
+      <sourceNode>subprocess2</sourceNode>
+      <targetNode>assign1</targetNode>
+      <process:transitionCondition>
+        <process:simpleCondition operator="EQ">
+          <process:leftOperand type="query"/>
+          <process:rightOperand type="literal">1</process:rightOperand>
+        </process:simpleCondition>
+      </process:transitionCondition>
+    </sourceConnections>
+    <sourceConnections xsi:type="process:tLink" description="" id="link17" name="link17" displayName="link0" isDefault="false" type="transition">
+      <sourceNode>subprocess2</sourceNode>
+      <targetNode>subprocess0</targetNode>
+      <process:transitionCondition>
+        <process:simpleCondition operator="EQ">
+          <process:leftOperand type="query">saveflag</process:leftOperand>
+          <process:rightOperand type="literal">1</process:rightOperand>
+        </process:simpleCondition>
+      </process:transitionCondition>
+    </sourceConnections>
+    <targetConnections>link6</targetConnections>
+    <location x="1015" y="200"/>
+    <size height="27" width="27"/>
+    <nodeLabel>subprocess2label</nodeLabel>
+    <process:flow index="9" synchronization="true" transactionType="join" varArgs="false">
+      <process:partner type="literal">com.yd.soa.bpsbangong.workclothes.workclothesbizs.startprocess</process:partner>
+      <process:inputVariables>
+        <process:inputVariable id="0" name="oaapplyinfo" type="query" value="com.yd.soa.bpsclient.comm.comm.OA_APPLYINFO" valueType="DataObject" pattern="reference">oaapplyinfo</process:inputVariable>
+        <process:inputVariable id="1" name="ydbgworkcloth" type="query" value="com.yd.soa.bpsbangong.workclothes.workclothdata.YdBgWorkclothes" valueType="DataObject" pattern="reference">ydbgworkcloth</process:inputVariable>
+        <process:inputVariable id="2" name="workItemID" type="query" value="String" valueType="Primitive" pattern="reference">workItemID</process:inputVariable>
+        <process:inputVariable id="3" name="processInstID" type="query" value="String" valueType="Primitive" pattern="reference">processInstID</process:inputVariable>
+        <process:inputVariable id="4" name="processDefName" type="literal" value="String" valueType="Primitive" pattern="reference">com.yd.soa.bpsbangong.workclothes.workclothesapply</process:inputVariable>
+        <process:inputVariable id="5" name="processName" type="literal" value="String" valueType="Primitive" pattern="reference">工作服申领</process:inputVariable>
+        <process:inputVariable id="6" name="msgcontentallname" type="literal" value="String" valueType="Primitive" pattern="reference">com.yd.soa.bpsbangong.workclothes.workclothesbizs.msgcontent</process:inputVariable>
+        <process:inputVariable id="7" name="xpath" type="query" value="String[]" valueType="Primitive" pattern="reference">xpath</process:inputVariable>
+        <process:inputVariable id="8" name="reladate" type="query" value="java.lang.Object[]" valueType="Java" pattern="reference">reladate</process:inputVariable>
+      </process:inputVariables>
+      <process:outputVariables>
+        <process:outputVariable id="0" name="success" type="query" value="String" valueType="Primitive">saveflag</process:outputVariable>
+      </process:outputVariables>
+    </process:flow>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="subprocess2label" name="label" nodeType="label">
+    <location x="1004" y="235"/>
+    <figSize height="17" width="49"/>
+    <node>subprocess2</node>
+  </nodes>
+  <nodes xsi:type="process:tSubprocess" description="" id="subprocess12" name="获取成本中心" displayName="getCostCenter" collapsed="false" type="subprocess">
+    <sourceConnections xsi:type="process:tLink" id="link0" name="link0" displayName="连接线" isDefault="true" type="transition">
+      <sourceNode>subprocess12</sourceNode>
+      <targetNode>assign0</targetNode>
+    </sourceConnections>
+    <targetConnections>link13</targetConnections>
+    <location x="456" y="200"/>
+    <size height="27" width="27"/>
+    <nodeLabel>subprocess12label</nodeLabel>
+    <process:flow index="1" synchronization="true" transactionType="join" varArgs="false">
+      <process:partner type="literal">com.yd.soa.bpsbangong.zichanshenqing.ZiChan.getCostCenter</process:partner>
+      <process:inputVariables>
+        <process:inputVariable id="0" name="userid" type="query" value="String" valueType="Primitive" pattern="reference">s:userObject/userId</process:inputVariable>
+      </process:inputVariables>
+      <process:outputVariables>
+        <process:outputVariable id="0" name="costCenter" type="query" value="String" valueType="Primitive">ydbgworkcloth/costcenter</process:outputVariable>
+        <process:outputVariable id="1" name="costCenterDetail" type="query" value="String" valueType="Primitive">ydbgworkcloth/costcenterdetail</process:outputVariable>
+      </process:outputVariables>
+    </process:flow>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="subprocess12label" name="label" nodeType="label">
+    <location x="433" y="235"/>
+    <figSize height="17" width="73"/>
+    <node>subprocess12</node>
+  </nodes>
+  <nodes xsi:type="process:tAssign" description="" id="assign0" name="赋值" displayName="赋值" type="assign">
+    <sourceConnections xsi:type="process:tLink" id="link1" name="link1" displayName="连接线" isDefault="true" type="transition">
+      <sourceNode>assign0</sourceNode>
+      <targetNode>subprocess7</targetNode>
+    </sourceConnections>
+    <targetConnections>link0</targetConnections>
+    <targetConnections>link16</targetConnections>
+    <location x="540" y="200"/>
+    <size height="28" width="28"/>
+    <nodeLabel>assign0label</nodeLabel>
+    <process:copy>
+      <process:from type="query" pattern="reference">s:userObject/userOrgId</process:from>
+      <process:to type="query">org/orgid</process:to>
+    </process:copy>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="assign0label" name="label" nodeType="label">
+    <location x="542" y="236"/>
+    <figSize height="17" width="25"/>
+    <node>assign0</node>
+  </nodes>
+  <nodes xsi:type="process:tInvoke" description="" id="invokePojo0" name="查询机构信息" displayName="expandEntity" nodeType="common" type="invoke" index="2" invokeType="invoke_pojo" varArgs="false">
+    <sourceConnections xsi:type="process:tLink" id="link11" name="link11" displayName="连接线" isDefault="true" type="transition">
+      <sourceNode>invokePojo0</sourceNode>
+      <targetNode>view0</targetNode>
+    </sourceConnections>
+    <targetConnections>link29</targetConnections>
+    <location x="615" y="200"/>
+    <size height="28" width="22"/>
+    <nodeLabel>invokePojo0label</nodeLabel>
+    <process:pojo methodType="instance" synchronization="true">
+      <process:partner type="literal">com.eos.foundation.database.DatabaseUtil.expandEntity</process:partner>
+      <process:instance instanceName=""/>
+    </process:pojo>
+    <process:inputVariables>
+      <process:inputVariable id="0" name="dsName" type="literal" value="java.lang.String" valueType="Java" pattern="reference">default</process:inputVariable>
+      <process:inputVariable id="1" name="dataObject" type="query" value="commonj.sdo.DataObject" valueType="Java" pattern="reference">org</process:inputVariable>
+    </process:inputVariables>
+    <process:outputVariables>
+      <process:outputVariable id="0" name="out0" type="query" value="int" valueType="Java">sss</process:outputVariable>
+    </process:outputVariables>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="invokePojo0label" name="label" nodeType="label">
+    <location x="590" y="236"/>
+    <figSize height="17" width="73"/>
+    <node>invokePojo0</node>
+  </nodes>
+  <nodes xsi:type="process:tSubprocess" description="" id="subprocess0" name="updateUsernum" displayName="updateUsernum" type="subprocess">
+    <sourceConnections xsi:type="process:tLink" id="link24" name="link24" displayName="连接线" isDefault="true" type="transition">
+      <sourceNode>subprocess0</sourceNode>
+      <targetNode>subprocess6</targetNode>
+    </sourceConnections>
+    <targetConnections>link17</targetConnections>
+    <location x="1091" y="200"/>
+    <size height="27" width="27"/>
+    <nodeLabel>subprocess0label</nodeLabel>
+    <process:flow index="1" synchronization="true" transactionType="join" varArgs="false">
+      <process:partner type="literal">com.yd.soa.bpsbangong.workclothes.workclothesbizs.updateUsernum</process:partner>
+      <process:inputVariables>
+        <process:inputVariable id="0" name="ydBgWorkclothes" type="query" value="com.yd.soa.bpsbangong.workclothes.workclothdata.YdBgWorkclothes" valueType="DataObject" pattern="reference">ydbgworkcloth</process:inputVariable>
+      </process:inputVariables>
+      <process:outputVariables/>
+    </process:flow>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="subprocess0label" name="label" nodeType="label">
+    <location x="1057" y="235"/>
+    <figSize height="17" width="94"/>
+    <node>subprocess0</node>
+  </nodes>
+  <nodes xsi:type="process:tSubprocess" id="subprocess6" name="deleteToTemp" displayName="deleteToTemp" type="subprocess">
+    <sourceConnections xsi:type="process:tLink" id="link26" name="link26" displayName="连接线" isDefault="true" type="transition">
+      <sourceNode>subprocess6</sourceNode>
+      <targetNode>end1</targetNode>
+    </sourceConnections>
+    <targetConnections>link24</targetConnections>
+    <location x="1184" y="200"/>
+    <size height="27" width="27"/>
+    <nodeLabel>subprocess6label</nodeLabel>
+    <process:flow index="0" synchronization="true" transactionType="join" varArgs="false">
+      <process:partner type="literal">com.yd.soa.bpsbangong.workclothes.workclothesbizs.deleteToTemp</process:partner>
+      <process:inputVariables/>
+      <process:outputVariables/>
+    </process:flow>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="subprocess6label" name="label" nodeType="label">
+    <location x="1155" y="235"/>
+    <figSize height="17" width="85"/>
+    <node>subprocess6</node>
+  </nodes>
+  <nodes xsi:type="process:tAssign" description="" id="assign8" name="赋值7" displayName="赋值" type="assign">
+    <sourceConnections xsi:type="process:tLink" id="link28" name="link28" displayName="连接线" isDefault="true" type="transition">
+      <sourceNode>assign8</sourceNode>
+      <targetNode>assign7</targetNode>
+      <process:transitionCondition/>
+    </sourceConnections>
+    <targetConnections>link27</targetConnections>
+    <location x="854" y="147"/>
+    <size height="28" width="28"/>
+    <nodeLabel>assign8label</nodeLabel>
+    <process:copy>
+      <process:from type="query" pattern="reference">oaapplyinfo/RELATIONID</process:from>
+      <process:to type="query">f:RELATIONID</process:to>
+    </process:copy>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="assign8label" name="label" nodeType="label">
+    <location x="852" y="183"/>
+    <figSize height="17" width="32"/>
+    <node>assign8</node>
+  </nodes>
+  <nodes xsi:type="process:tSubprocess" description="" id="subprocess7" name="查询工服类型" displayName="queryGongfutype" type="subprocess">
+    <sourceConnections xsi:type="process:tLink" id="link29" name="link29" displayName="连接线" isDefault="true" type="transition">
+      <sourceNode>subprocess7</sourceNode>
+      <targetNode>invokePojo0</targetNode>
+    </sourceConnections>
+    <targetConnections>link1</targetConnections>
+    <location x="585" y="301"/>
+    <size height="27" width="27"/>
+    <nodeLabel>subprocess7label</nodeLabel>
+    <process:flow index="0" synchronization="true" transactionType="join" varArgs="false">
+      <process:partner type="literal">com.yd.soa.bpsbangong.workclothes.workclothesbizs.queryGongfutype</process:partner>
+      <process:inputVariables/>
+      <process:outputVariables>
+        <process:outputVariable id="0" name="kindStr" type="query" value="String" valueType="Primitive">kindStr</process:outputVariable>
+      </process:outputVariables>
+    </process:flow>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="subprocess7label" name="label" nodeType="label">
+    <location x="562" y="336"/>
+    <figSize height="17" width="73"/>
+    <node>subprocess7</node>
+  </nodes>
+  <nodes xsi:type="process:tInvoke" description="从相关数据区获取流程公共对象" id="invokeService0" name="获取流程公共对象" displayName="RelativeDataManagerService.getRelativeData" collapsed="false" nodeType="common" type="invoke" index="0" invokeType="invoke_service" varArgs="false">
+    <sourceConnections xsi:type="process:tLink" id="link30" name="link30" displayName="link1" isDefault="true" type="transition">
+      <sourceNode>invokeService0</sourceNode>
+      <targetNode>end5</targetNode>
+    </sourceConnections>
+    <targetConnections>link31</targetConnections>
+    <location x="80" y="443"/>
+    <size height="22" width="28"/>
+    <nodeLabel>invokeService0label</nodeLabel>
+    <process:service synchronization="true" transactionType="join">
+      <process:partner type="literal">com.eos.workflow.component.client.RelativeDataComponent/RelativeDataManagerService.getRelativeData</process:partner>
+    </process:service>
+    <process:inputVariables>
+      <process:inputVariable id="0" name="processInstID" type="query" value="long" valueType="Java" pattern="reference">processInstID</process:inputVariable>
+      <process:inputVariable id="1" name="path" type="literal" value="java.lang.String" valueType="Java" pattern="reference">processcomm</process:inputVariable>
+    </process:inputVariables>
+    <process:outputVariables>
+      <process:outputVariable id="0" name="out0" type="query" value="java.lang.Object" valueType="Java">processcomm</process:outputVariable>
+    </process:outputVariables>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="invokeService0label" name="label" nodeType="label">
+    <location x="46" y="473"/>
+    <figSize height="17" width="97"/>
+    <node>invokeService0</node>
+  </nodes>
+  <nodes xsi:type="process:tEnd" description="" id="end5" name="查看流程详细" displayName="结束" collapsed="false" type="end" contextPath="" method="forward" uri="processcomm/approvesubmitUrl" variableUri="true">
+    <targetConnections>link30</targetConnections>
+    <location x="81" y="534"/>
+    <size height="28" width="28"/>
+    <nodeLabel>end5label</nodeLabel>
+    <process:inputVariables/>
+    <process:returns/>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="end5label" name="label" nodeType="label">
+    <location x="59" y="570"/>
+    <figSize height="17" width="73"/>
+    <node>end5</node>
+  </nodes>
+  <topRuler/>
+  <leftRuler/>
+  <process:info author="易鹤" createTime="2014-01-10 03:36:43" date="2014-01-10Z" description="工作服申领" name="工作服申领" version="6.1"/>
+  <process:variables>
+    <process:variable description="成功标示符" historyStateLocation="client" isArray="false" name="success" primitiveType="String"/>
+    <process:variable description="" historyStateLocation="client" isArray="false" name="workitemid" primitiveType="String"/>
+    <process:variable description="" historyStateLocation="client" isArray="false" name="version" primitiveType="Long"/>
+    <process:variable description="" historyStateLocation="client" isArray="false" name="RELATIONID" primitiveType="String"/>
+  </process:variables>
+  <process:inputParameters/>
+</process:tPageFlow>

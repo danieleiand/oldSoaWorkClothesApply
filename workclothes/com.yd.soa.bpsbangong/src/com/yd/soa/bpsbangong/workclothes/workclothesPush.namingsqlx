@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- author:shaw -->
+<sqlMap>
+    <parameterMap class="commonj.sdo.DataObject" id="parameterMap">
+        <parameter javaType="date" jdbcType="DATE" property="dateType"/>
+    </parameterMap>
+    <resultMap class="commonj.sdo.DataObject" id="resultMap">
+        <result column="wlcode" javaType="string" property="wlbm"/>
+        <result column="applytotalnum" javaType="string" property="sl"/>
+    </resultMap>
+    <resultMap class="commonj.sdo.DataObject" id="resultMap1">
+        <result column="wuliaocode" javaType="string" property="wlbm"/>
+        <result column="applycount" javaType="string" property="sl"/>
+    </resultMap>
+    <select id="queryWorkclothesHuizong" parameterClass="java.util.Map" resultMap="resultMap">
+    
+    	SELECT
+			wlcode,
+			applytotalnum
+		FROM
+			YD_BG_WORKCLOTHES_HUIZONG
+		WHERE
+			fkid = #fkid# and wlcode is not null and applytotalnum is not null
+    </select>
+    
+    <select id="queryWorkclothesDetail" parameterClass="java.util.Map" resultMap="resultMap1">
+		SELECT
+			wuliaocode,
+			applycount
+		FROM
+			YD_BG_WORKCLOTHES_DETAIL
+		WHERE
+			fkid = #fkid#
+    </select>
+    
+    
+    <select id="queryMateriapplyDetail" parameterClass="java.util.Map" resultClass="commonj.sdo.DataObject">
+    	SELECT
+			mate.bismt as "wlbm",list.RESP_USER_NAME as "user",list.TRUE_MCOUNT as "num",emp.zkostl as "user_cost_center"
+		FROM 
+			YD_BG_MATERIAL_LIST list,om_employee emp,YD_CW_ZC_MATERIAL mate 
+		where
+			list.RESP_USER_ID = emp.empid and list.MATERIAL_ID = mate.matnr  and list.TRUE_MCOUNT > 0 
+		and list.RELATION_ID = #processinstid#
+    </select>
+    
+</sqlMap>

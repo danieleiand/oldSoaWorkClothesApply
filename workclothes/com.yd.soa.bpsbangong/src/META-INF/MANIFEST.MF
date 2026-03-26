@@ -1,0 +1,11 @@
+Manifest-Version: 1.0
+Require-Bundle: com.yd.soa.assets,com.yd.soa.bpsclient,com.yd.soa.budg
+ et,com.yd.soa.comm,com.yd.soa.intf,com.eos.foundation,com.primeton.wo
+ rkflow.core,com.eos.workflow
+Bundle-Vendor: lizhenhuan
+eos-webCtxPath: bpsbangong
+Bundle-Version: 1.0.0
+Bundle-Name: 综合办公类流程
+Bundle-Description: 综合办公类流程
+Bundle-SymbolicName: com.yd.soa.bpsbangong
+

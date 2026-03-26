@@ -1,0 +1,756 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- author:易鹤 -->
+<sqlMap>
+    
+      <resultMap class="com.yd.soa.bpsyewumgr.fbzxwqcljb.cheliangjiaban.query" id="query_gongzuofu_info">
+        <result column="APPLYNO" javaType="long" property="applyno"/>
+        <result column="PROCESSINSTID" javaType="long" property="processinstid"/>
+        <result column="APPLER" javaType="string" property="appler"/>
+        <result column="APPLERID" javaType="string" property="applerid"/>
+        <result column="APPDATE" javaType="string" property="appdate"/>
+        <result column="APPPOST" javaType="string" property="apppost"/>
+        <result column="DEPARTMENT" javaType="string" property="department"/>
+        <result column="DEPARTMENTID" javaType="string" property="departmentid"/>
+        <result column="FILLMAN" javaType="string" property="fillman"/>
+        <result column="FILLMANID" javaType="string" property="fillmanid"/>
+        <result column="CONDITION" javaType="string" property="condition"/>
+        <result column="PROCESSDEFNAME" javaType="string" property="processdefname"/>
+        <result column="APPLYUNIT" javaType="string" property="applyunit"/>
+        <result column="TOPICPRODEFCHNAME" javaType="string" property="topicprodefchname"/>
+        <result column="APPCATE" javaType="string" property="appcate"/>	
+        <result column="CREATETIME" javaType="string" property="createtime"/>
+        <result column="YAOQIUDATE" javaType="string" property="yaoqiudate"/>
+        
+               
+        <result column="kaipiaoyuanname" javaType="string" property="kaipiaoyuanname"/>        
+        <result column="fahuorenname" javaType="string" property="fahuorenname"/>
+        <result column="shouhuorenname" javaType="string" property="shouhuorenname"/>        
+        <result column="fahuodanhao" javaType="string" property="fahuodanhao"/>
+        <result column="shouhuoinfo" javaType="string" property="shouhuoinfo"/>        
+        <result column="fahuorenname" javaType="string" property="fahuorenname"/>
+        <result column="costcenter" javaType="string" property="costcenter"/>        
+        <result column="jinjichengdu" javaType="string" property="jinjichengdu"/>        
+        <result column="lingyongexplan" javaType="string" property="lingyongexplan"/>
+        <result column="applyreason" javaType="string" property="applyreason"/>        
+        
+        <result column="xuhao" javaType="string" property="xuhao"/>
+        <result column="empid" javaType="string" property="empid"/>
+        <result column="empname" javaType="string" property="empname"/>
+        <result column="deptname" javaType="string" property="deptname"/>
+        <result column="ruzhitime" javaType="string" property="ruzhitime" />
+
+        <result column="gongfuchima" javaType="string" property="gongfuchima"/>
+        <result column="wuliaocode" javaType="string" property="wuliaocode"/>      
+        <result column="applycount" javaType="string" property="applycount"/>
+        <result column="agoapplytime" javaType="string" property="agoapplytime"/>
+        <result column="applytime" javaType="string" property="applytime"/>                                      
+                      
+        <result column="prices" javaType="string" property="prices"/>
+        <result column="koukuanmoney" javaType="string" property="koukuanmoney"/>                    
+    </resultMap>
+    
+     <resultMap class="com.yd.soa.bpsyewumgr.fbzxwqcljb.cheliangjiaban.query" id="query_menuinfo">
+        <result column="APPLYNO" javaType="long" property="applyno"/>
+        <result column="PROCESSINSTID" javaType="long" property="processinstid"/>
+        <result column="APPLER" javaType="string" property="appler"/>
+        <result column="APPLERID" javaType="string" property="applerid"/>
+        <result column="APPDATE" javaType="string" property="appdate"/>
+        <result column="APPPOST" javaType="string" property="apppost"/>
+        <result column="DEPARTMENT" javaType="string" property="department"/>
+        <result column="DEPARTMENTID" javaType="string" property="departmentid"/>
+        <result column="FILLMAN" javaType="string" property="fillman"/>
+        <result column="FILLMANID" javaType="string" property="fillmanid"/>
+        <result column="CONDITION" javaType="string" property="condition"/>
+        <result column="PROCESSDEFNAME" javaType="string" property="processdefname"/>
+        <result column="APPLYUNIT" javaType="string" property="applyunit"/>
+        <result column="TOPICPRODEFCHNAME" javaType="string" property="topicprodefchname"/>
+        <result column="APPCATE" javaType="string" property="appcate"/>	
+        <result column="CREATETIME" javaType="string" property="createtime"/>
+        <result column="YAOQIUDATE" javaType="string" property="yaoqiudate"/>
+        
+        <result column="kaipiaoyuanname" javaType="string" property="kaipiaoyuanname"/>        
+        <result column="fahuorenname" javaType="string" property="fahuorenname"/>
+        <result column="shouhuorenname" javaType="string" property="shouhuorenname"/>        
+        <result column="fahuodanhao" javaType="string" property="fahuodanhao"/>
+        <result column="shouhuoinfo" javaType="string" property="shouhuoinfo"/>        
+        <result column="fahuorenname" javaType="string" property="fahuorenname"/>
+        <result column="costcenter" javaType="string" property="costcenter"/>        
+        <result column="jinjichengdu" javaType="string" property="jinjichengdu"/>        
+        <result column="lingyongexplan" javaType="string" property="lingyongexplan"/>
+        <result column="applyreason" javaType="string" property="applyreason"/>      
+      </resultMap>  
+      
+      
+	     <resultMap class="commonj.sdo.DataObject" id="query_transceivers1">
+			<result column="bismt" javaType="string" property="matnr"/>
+			<result column="maktx" javaType="string" property="maktx"/>
+			<result column="meins" javaType="string" property="meins"/>
+			<result column="lvorm" javaType="string" property="lvorm"/>
+		    <result column="meins_text" javaType="string" property="meinsText"/>
+			<result column="mtart" javaType="string" property="mtart"/>
+			<result column="mtart_text" javaType="string" property="mtartText"/>
+			<result column="bismt" javaType="string" property="bismt"/>
+			<result column="createtime" javaType="string" property="createtime"/>
+			<result column="updatetime" javaType="string" property="updatetime"/>
+			<result column="flagzichan" javaType="string" property="flagzichan"/>
+			<result column="flagmaterial" javaType="string" property="flagmaterial"/>
+			<result column="isoldtonew" javaType="string" property="isoldtonew"/>
+			<result column="kucunnum" javaType="string" property="kucunnum"/>
+			<result column="qichu" javaType="string" property="qichu"/>
+			<result column="qichutime" javaType="string" property="qichutime"/>
+	     </resultMap>  
+    
+    
+    <!--物料查询-->             
+    <select id="query_materialeByWuLiaoInfo" parameterClass="java.util.Map" resultMap="query_transceivers1">
+		<!--总部 -->
+		<isEqual property="mergerType" compareValue="1">
+
+		  select   wl.bismt,
+			       wl.maktx,
+			       wl.meins,
+			       wl.lvorm,
+			       wl.meins_text,
+			       wl.mtart,
+			       wl.mtart_text,
+			       wl.bismt,
+			       wl.createtime,
+			       wl.updatetime,
+			       wl.flagzichan,
+			       wl.flagmaterial,
+			       wl.isoldtonew,
+			       0 as kucunnum,
+			       0 as qichu,
+			       null as qichutime
+			  from yd_cw_zc_material wl
+			  where 1=1
+			  	 <isNotNull prepend="AND" property="maktx">
+					 wl.maktx=#maktx#
+			     </isNotNull>
+		 
+		 
+		</isEqual>
+		
+		
+		<!--分拨中心 -->
+		<isNotEqual property="mergerType" compareValue="1">
+		 	select wl.bismt,
+		       wl.maktx,
+		       wl.meins,
+		       wl.lvorm,
+		       wl.meins_text,
+		       wl.mtart,
+		       wl.mtart_text,
+		       wl.bismt,
+		       wl.createtime,
+		       wl.updatetime,
+		       wl.flagzichan,
+		       wl.flagmaterial,
+		       wl.isoldtonew,
+		       (b.qcnum + b.rknum - b.cknum) as kucunnum,
+		       b.qcnum as qichu,
+		       b.qichutime as qichutime
+	   	   from (
+					select a.deptid,       
+				       a.matnr,
+				       sum(case
+			             when a.btype = 'r'             
+			             	<isNotNull prepend="AND" property="startappdate">
+					     		<![CDATA[a.btime >= to_date('$startappdate$', 'yyyy-MM-dd')]]>
+					     	</isNotNull>
+			              then
+			              a.bnum
+			             else
+			              0
+			           end) as rknum,
+				       sum(case
+			             when a.btype = 'c' 
+			             <isNotNull prepend="AND" property="startappdate">
+					     		<![CDATA[a.btime >= to_date('$startappdate$', 'yyyy-MM-dd')]]>
+					     </isNotNull>
+			               then
+			              a.bnum
+			             else
+			              0
+			           end) as cknum,
+				       sum(case
+			             when a.btype = 'q' then
+			              a.bnum
+			             when a.btype = 'r'            
+			             <isNotNull prepend="AND" property="startappdate">
+					     	<![CDATA[a.btime < to_date('$startappdate$', 'yyyy-MM-dd')]]>
+					     </isNotNull>
+			              then
+			              a.bnum
+			             when a.btype = 'c' 
+			             <isNotNull prepend="AND" property="startappdate">
+					     	<![CDATA[a.btime < to_date('$startappdate$', 'yyyy-MM-dd')]]>
+					     </isNotNull>
+			              then
+			              a.bnum * -1
+			             else
+			              0
+			           end) as qcnum,
+			           min(a.btime) qichutime
+				
+				  	   from (select i.matnr,
+				               i.rukutime as btime,
+				               i.rukunum as bnum,
+				               i.createoperdept as deptid,
+				               'r' as btype
+				          from yd_wl_matterin i
+				         where 1=1
+				         <isNotNull prepend="AND" property="endappdate">
+						 		<![CDATA[i.rukutime <= to_date('$endappdate$', 'yyyy-MM-dd')]]>
+						 </isNotNull>
+				         <isNotNull prepend="and" property="deptId">
+				   		 	i.createoperdept in ($deptId$)
+						 </isNotNull>           
+				        union all
+				        select o.matnr,
+				               o.chukutime as btime,
+				               o.chukunum as bnum,
+				               o.createoperdept as deptid,
+				               'c' as btype
+				          from yd_wl_matterout o
+				         where 1=1
+				         <isNotNull prepend="AND" property="endappdate">
+						 		<![CDATA[o.chukutime <= to_date('$endappdate$', 'yyyy-MM-dd')]]>
+						 </isNotNull>
+				         <isNotNull prepend="and" property="deptId">
+					   	 	o.createoperdept in ($deptId$)
+					     </isNotNull>         
+				        union all
+				        select p.matnr,
+				               p.createtime as btime,
+				               p.qichunum as bnum,
+				               p.matterdept as deptid,
+				               'q' as btype
+				          from yd_wl_property p
+				         where 1=1
+				         <isNotNull prepend="AND" property="endappdate">
+						 		<![CDATA[p.createtime <= to_date('$endappdate$', 'yyyy-MM-dd')]]>
+						 </isNotNull>
+				         <isNotNull prepend="and" property="deptId">
+					   		p.matterdept in ($deptId$)
+					     </isNotNull>                   
+						 ) a
+					 group by a.deptid, a.matnr) b, om_organization org, yd_cw_zc_material wl 
+					 where b.deptid = org.orgid(+) 
+					 and wl.bismt=b.matnr(+)
+					 and wl.bismt is not null
+			   		<isNotNull prepend="AND" property="maktx">
+							 wl.maktx=#maktx#
+					</isNotNull>
+		</isNotEqual>
+  </select>
+    
+    <!--最近申请记录-->
+     <select id="select_appdate"  parameterClass="java.util.HashMap"  resultClass="commonj.sdo.DataObject" >            
+           select *from  oa_applyinfo o  where o.condition=4  and o.processdefname='com.yd.soa.bpsbangong.workclothes.workclothesapply'              
+             <isNotNull prepend="and" property="applyuserid">
+             	 o.applerid=#applyuserid#
+             </isNotNull>      
+    </select>    
+     <!--最近申请记录-->
+        <update id="update_YD_BG_WORKCLOTHES_DETAIL" parameterClass="java.util.HashMap">          
+          UPDATE YD_BG_WORKCLOTHES_DETAIL D
+			SET D.PRICES =#prices#,
+			 D.KOUKUANMONEY=#money#
+			WHERE
+			D.EMPID = #empid#
+			AND D.WULIAOCODE = #wuliaocode#
+			AND d.FKID=(SELECT ID FROM YD_BG_WORKCLOTHES WHERE PROCESSINSTID=#processinstid#)
+    </update> 
+      <!--把工作服导出从report改到ydsoa-->
+     <select id="select_gognzuofu_new"  parameterClass="java.util.HashMap"  resultClass="commonj.sdo.DataObject" >            
+           SELECT 
+   rownum,
+  AI.APPLYNO,
+       AI.PROCESSINSTID,
+       AI.APPLER,
+       AI.APPLERID,
+        to_char(AI.APPDATE,'yyyy-MM-dd hh24:mi:ss') as APPDATE,
+       AI.APPPOST,
+       AI.DEPARTMENT,
+       AI.DEPARTMENTID,
+       AI.FILLMAN,
+       AI.FILLMANID,
+       AI.CONDITION,
+       AI.PROCESSDEFNAME,
+       AI.APPLYUNIT,
+       H.TOPICPRODEFCHNAME,
+       H.APPCATE,
+       to_char(AI.CREATETIME,'yyyy-MM-dd hh24:mi:ss') as CREATETIME,
+       to_char(AI.UPDATETIME,'yyyy-MM-dd hh24:mi:ss') as UPDATETIME,
+       
+       Z.ISKAIPIAO,       
+       Z.KAIPIAOYUANID, 
+       Z.KAIPIAOYUANNAME, 
+       Z.FAHUORENID,     
+       Z.FAHUORENNAME,    
+       Z.SHOUHUORENID,    
+       Z.SHOUHUORENNAME,  
+      Z.FAHUODANHAO,      
+      Z.SHOUHUOINFO,      
+      Z.COSTCENTER,       
+      Z.COSTCENTERDETAIL,                    
+      Z.JINJICHENGDU,     
+      Z.YAOQIUDATE,       
+      Z.LINGYONGEXPLAN,   
+      Z.APPLYREASON,     
+        
+      DETAIL.XUHAO,            
+      DETAIL.EMPID,            
+      DETAIL.EMPNAME,          
+      DETAIL.DEPTNAME,         
+      DETAIL.RUZHITIME,        
+      
+      DETAIL.GONGFUCHIMA,      
+      DETAIL.WULIAOCODE,       
+      DETAIL.APPLYCOUNT,      
+      to_char(DETAIL.AGOAPPLYTIME,'yyyy-MM-dd hh24:mi:ss') as AGOAPPLYTIME, 
+      to_char(DETAIL.APPLYTIME,'yyyy-MM-dd hh24:mi:ss') as   APPLYTIME,         
+      DETAIL.PRICES,          
+      DETAIL.KOUKUANMONEY,
+	  DETAIL.USENUM                                     
+             
+  FROM YD_BG_WORKCLOTHES Z, YD_BG_WORKCLOTHES_DETAIL DETAIL, 
+       OA_APPLYINFO AI,YD_BPS_HLEPTOPIC H,OM_ORGANIZATION O  
+ WHERE AI.PROCESSDEFNAME='com.yd.soa.bpsbangong.workclothes.workclothesapply'
+   AND AI.PROCESSDEFNAME = H.TOPICPRODEFNAME
+   AND AI.APPLYNO=Z.APPNO
+   AND DETAIL.FKID=Z.ID    
+   AND AI.IFDELETED = 0
+  AND TO_NUMBER(AI.DEPARTMENTID)=O.ORGID
+		      <isNotNull prepend="AND" property="applyunit">
+		          <![CDATA[INSTR(AI.APPLYUNIT,#applyunit#)>0]]>
+		      </isNotNull>
+		      <isNotNull prepend="AND" property="department">
+		          <![CDATA[INSTR(AI.DEPARTMENT,#department#)>0]]>
+		      </isNotNull>
+		      <isNotNull prepend="AND" property="appler">
+		          <![CDATA[INSTR(AI.APPLER,#appler#)>0]]>
+		      </isNotNull>
+		      <isNotNull prepend="AND" property="fillman">
+		          <![CDATA[INSTR(AI.FILLMAN,#fillman#)>0]]>
+		      </isNotNull>
+		      <isNotNull prepend="AND" property="applerid">
+		          AI.APPLERID ='$applerid$'
+		      </isNotNull>
+		 	  <isNotNull prepend="AND" property="processinstid">
+		          AI.PROCESSINSTID = #processinstid#
+		      </isNotNull>
+		      
+		      <isNotNull prepend="AND" property="startappdate">
+		          <![CDATA[AI.APPDATE >= to_date('$startappdate$ 00:00:00', 'yyyy-MM-dd hh24:mi:ss')]]>
+		      </isNotNull>
+		      <isNotNull prepend="AND" property="endappdate">
+		      	  <![CDATA[AI.APPDATE < to_date('$endappdate$ 23:59:59', 'yyyy-MM-dd hh24:mi:ss')]]>
+		      </isNotNull>
+		      <isNotNull prepend="AND" property="condition">
+		          AI.CONDITION = #condition#
+		      </isNotNull>
+		     ORDER BY AI.CREATETIME DESC
+    </select>  
+    <!--最近领用记录 20150911wxr改为按春秋冬大类分-->
+     <select id="select_lingyongDate"  parameterClass="java.util.HashMap"  resultClass="commonj.sdo.DataObject" >            
+           select o.updatetime,o.processinstid,o.applyno from  oa_applyinfo o ,YD_BG_WORKCLOTHES y,YD_BG_WORKCLOTHES_DETAIL d where o.condition=4 and
+			 o.processdefname='com.yd.soa.bpsbangong.workclothes.workclothesapply'
+			  and o.processinstid = y.processinstid and y.id  = d.fkid  
+             <isNotNull prepend="and" property="applyuserid">
+             	 d.empid=#applyuserid#
+             </isNotNull>
+             <isNotNull prepend="and" property="gongfuchima">
+             	 d.gongfuchima between $chimaMin$  and  $chimaMax$
+             </isNotNull> 
+             order  by o.updatetime desc     
+    </select>   
+    <!--最近领用记录 20150911wxr改为按所属类型YD_BG_GZF_BLTYPE分-->
+     <select id="query_lingyongDate"  parameterClass="java.util.HashMap"  resultClass="commonj.sdo.DataObject" >            
+           select o.updatetime,o.processinstid,o.applyno from  oa_applyinfo o ,YD_BG_WORKCLOTHES y,YD_BG_WORKCLOTHES_DETAIL d where o.condition=4 and
+			 o.processdefname='com.yd.soa.bpsbangong.workclothes.workclothesapply'
+			  and o.processinstid = y.processinstid and y.id  = d.fkid  
+             <isNotNull prepend="and" property="applyuserid">
+             	 d.empid=#applyuserid#
+             </isNotNull>
+             <isNotNull prepend="and" property="gongfuchima">
+             	 d.gongfuchima IN (SELECT t.fkdictypeid FROM YD_BG_WORKCLOTH_GONGFUTYPE t WHERE t.belongtypeid=#belongtypeid#)
+             </isNotNull> 
+             order  by o.updatetime desc     
+    </select>    
+     <select id="selectFaQi"  parameterClass="java.util.HashMap"  resultClass="com.yd.soa.bpsbangong.workclothes.workclothdata.OaApplyinfo" >     
+            
+				select 1
+				  from yd_bg_workclothes t, oa_applyinfo a, om_organization o
+				 where t.processinstid = a.processinstid
+				   and a.condition in ('1','2','3','5','7')
+				   and t.applyoid = o.orgid
+				   and o.companyid = #companyid#
+
+    </select>              
+ <select id="queryMenuinfo" parameterClass="java.util.Map" resultMap="query_menuinfo">
+SELECT AI.APPLYNO,
+       AI.PROCESSINSTID,
+       AI.APPLER,
+       AI.APPLERID,
+        to_char(AI.APPDATE,'yyyy-MM-dd hh24:mi:ss') as APPDATE,
+       AI.APPPOST,
+       AI.DEPARTMENT,
+       AI.DEPARTMENTID,
+       AI.FILLMAN,
+       AI.FILLMANID,
+       AI.CONDITION,
+       AI.PROCESSDEFNAME,
+       AI.APPLYUNIT,
+       H.TOPICPRODEFCHNAME,
+       H.APPCATE,
+       to_char(AI.CREATETIME,'yyyy-MM-dd hh24:mi:ss') as CREATETIME,
+       to_char(AI.UPDATETIME,'yyyy-MM-dd hh24:mi:ss') as UPDATETIME,
+       
+       Z.ISKAIPIAO,       
+       Z.KAIPIAOYUANID, 
+       Z.KAIPIAOYUANNAME, 
+       Z.FAHUORENID,     
+       Z.FAHUORENNAME,    
+       Z.SHOUHUORENID,    
+       Z.SHOUHUORENNAME,  
+      Z.FAHUODANHAO,      
+      Z.SHOUHUOINFO,      
+      Z.COSTCENTER,       
+      Z.COSTCENTERDETAIL,                    
+      Z.JINJICHENGDU,     
+      Z.YAOQIUDATE,       
+      Z.LINGYONGEXPLAN,   
+      Z.APPLYREASON,
+			Y.PRICES,
+			Y.USENUM
+  FROM YD_BG_WORKCLOTHES Z,   
+       OA_APPLYINFO AI,YD_BPS_HLEPTOPIC H,OM_ORGANIZATION O ,YD_BG_WORKCLOTHES_DETAIL Y 
+ WHERE AI.PROCESSDEFNAME='com.yd.soa.bpsbangong.workclothes.workclothesapply'
+   AND AI.PROCESSDEFNAME = H.TOPICPRODEFNAME
+   AND AI.APPLYNO=Z.APPNO    
+   AND AI.IFDELETED = 0
+	 AND Z.ID=Y.FKID
+  AND TO_NUMBER(AI.DEPARTMENTID)=O.ORGID
+		 	  <isNotNull prepend="AND" property="filterid">
+		          <![CDATA[EXISTS(SELECT 1
+          FROM YD_CF_FILTER F
+         WHERE F.FILTERTYPE = 1
+           AND F.IFDELETED = 0
+           AND F.OPID = #filterid#
+           AND F.SCOPETYPE = 0
+           AND F.FILTERTYPEID = AI.PROCESSDEFNAME
+           AND F.SCOPETYPEID = AI.APPLERID
+        UNION
+        SELECT 1
+          FROM YD_CF_FILTER F
+         WHERE F.FILTERTYPE = 1
+           AND F.IFDELETED = 0
+           AND F.OPID = #filterid#
+           AND F.SCOPETYPE = 3
+           AND F.FILTERTYPEID = AI.PROCESSDEFNAME
+           AND F.SCOPETYPEID=3
+        UNION
+        SELECT 1
+          FROM YD_CF_FILTER F
+         WHERE F.FILTERTYPE = 1
+           AND F.IFDELETED = 0
+           AND F.OPID = #filterid#
+           AND F.SCOPETYPE = 2
+           AND F.FILTERTYPEID = AI.PROCESSDEFNAME
+           AND INSTR(O.ORGSEQ,'.'||F.SCOPETYPEID||'.')>0
+       )]]>
+		      </isNotNull>
+		      <isNotNull prepend="AND" property="applyunit">
+		          <![CDATA[INSTR(AI.APPLYUNIT,#applyunit#)>0]]>
+		      </isNotNull>
+		      <isNotNull prepend="AND" property="department">
+		          <![CDATA[INSTR(AI.DEPARTMENT,#department#)>0]]>
+		      </isNotNull>
+		      <isNotNull prepend="AND" property="appler">
+		          <![CDATA[INSTR(AI.APPLER,#appler#)>0]]>
+		      </isNotNull>
+		      <isNotNull prepend="AND" property="fillman">
+		          <![CDATA[INSTR(AI.FILLMAN,#fillman#)>0]]>
+		      </isNotNull>
+		      <isNotNull prepend="AND" property="applerid">
+		          AI.APPLERID ='$applerid$'
+		      </isNotNull>
+		 	  <isNotNull prepend="AND" property="processinstid">
+		          AI.PROCESSINSTID = #processinstid#
+		      </isNotNull>
+		      
+		      <isNotNull prepend="AND" property="startappdate">
+		          <![CDATA[AI.APPDATE >= to_date('$startappdate$ 00:00:00', 'yyyy-MM-dd hh24:mi:ss')]]>
+		      </isNotNull>
+		      <isNotNull prepend="AND" property="endappdate">
+		      	  <![CDATA[AI.APPDATE < to_date('$endappdate$ 23:59:59', 'yyyy-MM-dd hh24:mi:ss')]]>
+		      </isNotNull>
+		      
+		      <isNotNull prepend="AND" property="startupdatetime">
+		          <![CDATA[AI.UPDATETIME >= to_date('$startupdatetime$ 00:00:00', 'yyyy-MM-dd hh24:mi:ss')]]>
+		      </isNotNull>
+		      <isNotNull prepend="AND" property="endupdatetime">
+		      	  <![CDATA[AI.UPDATETIME < to_date('$endupdatetime$ 23:59:59', 'yyyy-MM-dd hh24:mi:ss')]]>
+		      </isNotNull>
+		      
+		      <isNotNull prepend="AND" property="condition">
+		          AI.CONDITION = #condition#
+		      </isNotNull>
+		     ORDER BY AI.CREATETIME DESC
+     </select>
+<select id="query_gongzuofuinfo" parameterClass="java.util.Map" resultMap="query_gongzuofu_info">
+  SELECT AI.APPLYNO,
+       AI.PROCESSINSTID,
+       AI.APPLER,
+       AI.APPLERID,
+        to_char(AI.APPDATE,'yyyy-MM-dd hh24:mi:ss') as APPDATE,
+       AI.APPPOST,
+       AI.DEPARTMENT,
+       AI.DEPARTMENTID,
+       AI.FILLMAN,
+       AI.FILLMANID,
+       AI.CONDITION,
+       AI.PROCESSDEFNAME,
+       AI.APPLYUNIT,
+       H.TOPICPRODEFCHNAME,
+       H.APPCATE,
+       to_char(AI.CREATETIME,'yyyy-MM-dd hh24:mi:ss') as CREATETIME,
+       to_char(AI.UPDATETIME,'yyyy-MM-dd hh24:mi:ss') as UPDATETIME,
+       
+       Z.ISKAIPIAO,       
+       Z.KAIPIAOYUANID, 
+       Z.KAIPIAOYUANNAME, 
+       Z.FAHUORENID,     
+       Z.FAHUORENNAME,    
+       Z.SHOUHUORENID,    
+       Z.SHOUHUORENNAME,  
+      Z.FAHUODANHAO,      
+      Z.SHOUHUOINFO,      
+      Z.COSTCENTER,       
+      Z.COSTCENTERDETAIL,                    
+      Z.JINJICHENGDU,     
+      Z.YAOQIUDATE,       
+      Z.LINGYONGEXPLAN,   
+      Z.APPLYREASON,     
+        
+      DETAIL.XUHAO,            
+      DETAIL.EMPID,            
+      DETAIL.EMPNAME,          
+      DETAIL.DEPTNAME,         
+      DETAIL.RUZHITIME,        
+      
+      DETAIL.GONGFUCHIMA,      
+      DETAIL.WULIAOCODE,       
+      DETAIL.APPLYCOUNT,      
+      DETAIL.AGOAPPLYTIME,    
+      DETAIL.APPLYTIME,         
+      DETAIL.PRICES,          
+      DETAIL.KOUKUANMONEY                                    
+             
+  FROM YD_BG_WORKCLOTHES Z, YD_BG_WORKCLOTHES_DETAIL DETAIL, 
+       OA_APPLYINFO AI,YD_BPS_HLEPTOPIC H,OM_ORGANIZATION O  
+ WHERE AI.PROCESSDEFNAME='com.yd.soa.bpsbangong.workclothes.workclothesapply'
+   AND AI.PROCESSDEFNAME = H.TOPICPRODEFNAME
+   AND AI.APPLYNO=Z.APPNO
+   AND DETAIL.FKID=Z.ID    
+   AND AI.IFDELETED = 0
+  AND TO_NUMBER(AI.DEPARTMENTID)=O.ORGID
+		 	  <isNotNull prepend="AND" property="filterid">
+		          <![CDATA[EXISTS(SELECT 1
+          FROM YD_CF_FILTER F
+         WHERE F.FILTERTYPE = 1
+           AND F.IFDELETED = 0
+           AND F.OPID = #filterid#
+           AND F.SCOPETYPE = 0
+           AND F.FILTERTYPEID = AI.PROCESSDEFNAME
+           AND F.SCOPETYPEID = AI.APPLERID
+        UNION
+        SELECT 1
+          FROM YD_CF_FILTER F
+         WHERE F.FILTERTYPE = 1
+           AND F.IFDELETED = 0
+           AND F.OPID = #filterid#
+           AND F.SCOPETYPE = 3
+           AND F.FILTERTYPEID = AI.PROCESSDEFNAME
+           AND F.SCOPETYPEID=3
+        UNION
+        SELECT 1
+          FROM YD_CF_FILTER F
+         WHERE F.FILTERTYPE = 1
+           AND F.IFDELETED = 0
+           AND F.OPID = #filterid#
+           AND F.SCOPETYPE = 2
+           AND F.FILTERTYPEID = AI.PROCESSDEFNAME
+           AND INSTR(O.ORGSEQ,'.'||F.SCOPETYPEID||'.')>0
+       )]]>
+		      </isNotNull>
+		      <isNotNull prepend="AND" property="applyunit">
+		          <![CDATA[INSTR(AI.APPLYUNIT,#applyunit#)>0]]>
+		      </isNotNull>
+		      <isNotNull prepend="AND" property="department">
+		          <![CDATA[INSTR(AI.DEPARTMENT,#department#)>0]]>
+		      </isNotNull>
+		      <isNotNull prepend="AND" property="appler">
+		          <![CDATA[INSTR(AI.APPLER,#appler#)>0]]>
+		      </isNotNull>
+		      <isNotNull prepend="AND" property="fillman">
+		          <![CDATA[INSTR(AI.FILLMAN,#fillman#)>0]]>
+		      </isNotNull>
+		      <isNotNull prepend="AND" property="applerid">
+		          AI.APPLERID ='$applerid$'
+		      </isNotNull>
+		 	  <isNotNull prepend="AND" property="processinstid">
+		          AI.PROCESSINSTID = #processinstid#
+		      </isNotNull>
+		      
+		      <isNotNull prepend="AND" property="startappdate">
+		          <![CDATA[AI.APPDATE >= to_date('$startappdate$ 00:00:00', 'yyyy-MM-dd hh24:mi:ss')]]>
+		      </isNotNull>
+		      <isNotNull prepend="AND" property="endappdate">
+		      	  <![CDATA[AI.APPDATE < to_date('$endappdate$ 23:59:59', 'yyyy-MM-dd hh24:mi:ss')]]>
+		      </isNotNull>
+		      
+		      <isNotNull prepend="AND" property="startupdatetime">
+		          <![CDATA[AI.UPDATETIME >= to_date('$startupdatetime$ 00:00:00', 'yyyy-MM-dd hh24:mi:ss')]]>
+		      </isNotNull>
+		      <isNotNull prepend="AND" property="endupdatetime">
+		      	  <![CDATA[AI.UPDATETIME < to_date('$endupdatetime$ 23:59:59', 'yyyy-MM-dd hh24:mi:ss')]]>
+		      </isNotNull>
+		      
+		      <isNotNull prepend="AND" property="condition">
+		          AI.CONDITION = #condition#
+		      </isNotNull>
+		     ORDER BY AI.CREATETIME DESC
+     </select>
+     
+      <resultMap class="com.yd.soa.bpsbangong.workclothes.workclothdata.QueryClothLingyongInfo" id="query_lingyong_info">
+        <result column="APPLYNO" javaType="long" property="applyno"/>
+        <result column="PROCESSINSTID" javaType="long" property="processinstid"/>
+        <result column="APPLER" javaType="string" property="appler"/>
+        <result column="APPLERID" javaType="string" property="applerid"/>
+        <result column="APPDATE" javaType="string" property="appdate"/>
+        <result column="APPPOST" javaType="string" property="apppost"/>
+        <result column="DEPARTMENT" javaType="string" property="department"/>
+        <result column="DEPARTMENTID" javaType="string" property="departmentid"/>
+        <result column="FILLMAN" javaType="string" property="fillman"/>
+        <result column="FILLMANID" javaType="string" property="fillmanid"/>
+        <result column="CONDITION" javaType="string" property="condition"/>
+        <result column="PROCESSDEFNAME" javaType="string" property="processdefname"/>
+        <result column="APPLYUNIT" javaType="string" property="applyunit"/>
+        <result column="CREATETIME" javaType="string" property="createtime"/>
+        
+        <result column="empid" javaType="string" property="empid"/>
+        <result column="empname" javaType="string" property="empname"/>
+        <result column="deptname" javaType="string" property="deptname"/>
+        <result column="lingyongdate" javaType="string" property="lingyongdate"/>
+        <result column="gongfuchima" javaType="string" property="gongfuchima"/>
+        <result column="applycount" javaType="string" property="applycount"/>      
+        <result column="koukuanmoney" javaType="double" property="koukuanmoney"/>
+        <result column="orgfullname" javaType="string" property="orgfullname"/>
+                          
+      </resultMap>
+    
+     <!--查询工作服领用信息  -->
+     <select id="query_gongzuofulingyong" parameterClass="java.util.Map" resultMap="query_lingyong_info">
+      select *
+  from (select AI.APPLYNO,
+                AI.PROCESSINSTID,
+                AI.APPLER,
+                AI.APPLERID,
+                to_char(AI.APPDATE, 'yyyy-MM-dd hh24:mi:ss') as APPDATE,
+                AI.APPPOST,
+                AI.DEPARTMENT,
+                AI.DEPARTMENTID,
+                AI.FILLMAN,
+                AI.FILLMANID,
+                AI.CONDITION,
+                AI.PROCESSDEFNAME,
+                AI.APPLYUNIT,
+                to_char(AI.CREATETIME, 'yyyy-MM-dd hh24:mi:ss') as CREATETIME,
+                d.empid,
+                d.empname,
+                d.deptname,
+                to_char(AI.updatetime, 'yyyy-MM-dd hh24:mi:ss') as lingyongdate,
+                d.gongfuchima,
+                d.applycount,
+                d.koukuanmoney,
+                org.orgfullname,
+                org.orgseq
+           from YD_BG_WORKCLOTHES        z,
+                Yd_Bg_Workclothes_Detail d,
+                oa_applyinfo             AI,
+                Om_Employee              emp,
+                om_organization          org
+          where z.id = d.fkid
+            and z.processinstid = AI.processinstid
+            and AI.condition = 4
+            and emp.empid = d.empid
+            and emp.orgid = org.orgid
+           ) a where 1=1
+ <isNotNull prepend="AND" property="filterid">
+		          <![CDATA[EXISTS(SELECT 1
+          FROM YD_CF_FILTER F
+         WHERE F.FILTERTYPE = 1
+           AND F.IFDELETED = 0
+           AND F.OPID = #filterid#
+           AND F.SCOPETYPE = 0
+           AND F.FILTERTYPEID = a.PROCESSDEFNAME
+           AND F.SCOPETYPEID = a.APPLERID
+        UNION
+        SELECT 1
+          FROM YD_CF_FILTER F
+         WHERE F.FILTERTYPE = 1
+           AND F.IFDELETED = 0
+           AND F.OPID = #filterid#
+           AND F.SCOPETYPE = 3
+           AND F.FILTERTYPEID = a.PROCESSDEFNAME
+           AND F.SCOPETYPEID=3
+        UNION
+        SELECT 1
+          FROM YD_CF_FILTER F
+         WHERE F.FILTERTYPE = 1
+           AND F.IFDELETED = 0
+           AND F.OPID = #filterid#
+           AND F.SCOPETYPE = 2
+           AND F.FILTERTYPEID = a.PROCESSDEFNAME
+           AND INSTR(a.ORGSEQ,'.'||F.SCOPETYPEID||'.')>0
+       )]]>
+		      </isNotNull>
+		      <isNotNull prepend="AND" property="empid">
+		          A.EMPID ='$empid$'
+		      </isNotNull>
+		      <isNotNull prepend="AND" property="empname">
+		          A.EMPNAME ='$empname$'
+		      </isNotNull>
+		       <isNotNull prepend="AND" property="applyunit">
+		          <![CDATA[INSTR(A.APPLYUNIT,#applyunit#)>0]]>
+		      </isNotNull>
+		      <isNotNull prepend="AND" property="department">
+		          <![CDATA[INSTR(A.orgfullname,#department#)>0]]>
+		      </isNotNull>
+		      
+		       <isNotNull prepend="AND" property="lingyongDate">
+		          <![CDATA[to_date(a.lingyongdate, 'yyyy-MM-dd hh24:mi:ss') >= to_date('$lingyongDate$ 00:00:00', 'yyyy-MM-dd hh24:mi:ss') ]]>
+		      </isNotNull>
+		      
+		       <isNotNull prepend="AND" property="lingyongDate">
+		         <![CDATA[to_date(a.lingyongdate, 'yyyy-MM-dd hh24:mi:ss')< to_date(LAST_DAY(to_date('$lingyongDate$ 00:00:00', 'yyyy-MM-dd hh24:mi:ss'))+1)]]>
+		      </isNotNull>
+		      
+		      <isNotNull prepend="AND" property="gongfuchima">
+		          A.gongfuchima ='$gongfuchima$'
+		      </isNotNull>
+		        <isNotNull prepend="AND" property="gongfuchima">
+		          A.gongfuchima ='$gongfuchima$'
+		      </isNotNull>
+		      <isNotNull prepend="AND" property="processinstid">
+		          A.PROCESSINSTID = #processinstid#
+		      </isNotNull>
+		       order by a.processinstid desc
+	</select>
+     
+     
+    
+</sqlMap>

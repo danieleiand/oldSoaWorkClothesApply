@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<process:tBusinessLogic xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:model="http://com.primeton.emf.core" xmlns:process="http://primeton.com/emf/core/process" name="QueryFzGsNdy" detailDescription="" demonstration="" urls="" gridVisibility="false" rulerVisibility="true" snapToGeometry="true" productVersion="6.1">
+  <nodes xsi:type="process:tStart" id="start0" name="开始" displayName="开始" collapsed="false" nodeType="common" type="start">
+    <sourceConnections xsi:type="process:tLink" id="link14" name="link14" displayName="连接线" isDefault="true" type="transition">
+      <sourceNode>start0</sourceNode>
+      <targetNode>subprocess0</targetNode>
+    </sourceConnections>
+    <location x="421" y="346"/>
+    <size height="28" width="28"/>
+    <nodeLabel>start0label</nodeLabel>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="start0label" name="label" nodeType="label">
+    <location x="420" y="382"/>
+    <figSize height="20" width="31"/>
+    <node>start0</node>
+  </nodes>
+  <nodes xsi:type="process:tEnd" id="end1" name="结束" displayName="结束" collapsed="false" nodeType="common" type="end">
+    <targetConnections>link11</targetConnections>
+    <targetConnections>link9</targetConnections>
+    <targetConnections>link7</targetConnections>
+    <location x="1245" y="346"/>
+    <size height="28" width="28"/>
+    <nodeLabel>end1label</nodeLabel>
+    <process:returns>
+      <process:return id="0" language="com.eos.workflow.data.WFParticipant[]" name="parts" type="query" valueType="DataObject">parts</process:return>
+    </process:returns>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="end1label" name="label" nodeType="label">
+    <location x="1244" y="382"/>
+    <figSize height="20" width="31"/>
+    <node>end1</node>
+  </nodes>
+  <nodes xsi:type="process:tSwitch" id="switch0" name="空操作" displayName="空操作" collapsed="false" type="switch">
+    <sourceConnections xsi:type="process:tLink" description="" id="link12" name="二级" displayName="二级及以下" isDefault="false" type="transition">
+      <sourceNode>switch0</sourceNode>
+      <targetNode>assign1</targetNode>
+      <process:transitionCondition>
+        <process:simpleCondition operator="OBJEQ">
+          <process:leftOperand type="query">auditComm/majorOrgDegree</process:leftOperand>
+          <process:rightOperand type="literal">2</process:rightOperand>
+        </process:simpleCondition>
+      </process:transitionCondition>
+    </sourceConnections>
+    <sourceConnections xsi:type="process:tLink" description="" id="link13" name="一级" displayName="一级" isDefault="false" type="transition">
+      <sourceNode>switch0</sourceNode>
+      <targetNode>assign2</targetNode>
+      <process:transitionCondition>
+        <process:simpleCondition operator="OBJEQ">
+          <process:leftOperand type="query">auditComm/majorOrgDegree</process:leftOperand>
+          <process:rightOperand type="literal">1</process:rightOperand>
+        </process:simpleCondition>
+      </process:transitionCondition>
+    </sourceConnections>
+    <sourceConnections xsi:type="process:tLink" description="" id="link1" name="三级" displayName="连接线" isDefault="true" type="transition">
+      <sourceNode>switch0</sourceNode>
+      <targetNode>assign3</targetNode>
+      <process:transitionCondition>
+        <process:simpleCondition operator="EQ">
+          <process:leftOperand type="query"/>
+          <process:rightOperand type="literal">1</process:rightOperand>
+        </process:simpleCondition>
+      </process:transitionCondition>
+    </sourceConnections>
+    <targetConnections>link17</targetConnections>
+    <location x="632" y="346"/>
+    <size height="28" width="28"/>
+    <nodeLabel>switch0label</nodeLabel>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="switch0label" name="label" nodeType="label">
+    <location x="623" y="382"/>
+    <figSize height="20" width="46"/>
+    <node>switch0</node>
+  </nodes>
+  <nodes xsi:type="process:tAssign" description="" id="assign1" name="设置二级部门参与者参数" displayName="赋值" collapsed="false" type="assign">
+    <sourceConnections xsi:type="process:tLink" id="link5" name="link5" displayName="link4" isDefault="true" type="transition">
+      <sourceNode>assign1</sourceNode>
+      <targetNode>subprocess4</targetNode>
+    </sourceConnections>
+    <sourceConnections xsi:type="process:tLink" description="" id="link16" name="一级角色" displayName="连接线" type="transition">
+      <sourceNode>assign1</sourceNode>
+      <targetNode>assign2</targetNode>
+      <process:transitionCondition>
+        <process:complexCondition>
+          <process:code>roleID.indexOf(&quot;YD_FZ_1BMFZR&quot;)!=-1</process:code>
+        </process:complexCondition>
+      </process:transitionCondition>
+    </sourceConnections>
+    <targetConnections>link10</targetConnections>
+    <targetConnections>link4</targetConnections>
+    <targetConnections>link15</targetConnections>
+    <targetConnections>link12</targetConnections>
+    <location x="930" y="346"/>
+    <size height="28" width="28"/>
+    <nodeLabel>assign1label</nodeLabel>
+    <process:copy>
+      <process:from type="literal" pattern="reference">YD_FZ_2BMFZR</process:from>
+      <process:to type="query">params[1]</process:to>
+    </process:copy>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="assign1label" name="label" nodeType="label">
+    <location x="861" y="382"/>
+    <figSize height="20" width="166"/>
+    <node>assign1</node>
+  </nodes>
+  <nodes xsi:type="process:tAssign" description="" id="assign2" name="设置一级部门参与者参数" displayName="赋值" collapsed="false" type="assign">
+    <sourceConnections xsi:type="process:tLink" id="link8" name="link8" displayName="link5" isDefault="true" type="transition">
+      <sourceNode>assign2</sourceNode>
+      <targetNode>subprocess5</targetNode>
+    </sourceConnections>
+    <targetConnections>link19</targetConnections>
+    <targetConnections>link2</targetConnections>
+    <targetConnections>link18</targetConnections>
+    <targetConnections>link13</targetConnections>
+    <targetConnections>link16</targetConnections>
+    <location x="778" y="496"/>
+    <size height="28" width="28"/>
+    <nodeLabel>assign2label</nodeLabel>
+    <process:copy>
+      <process:from type="literal" pattern="reference">YD_FZ_1BMFZR</process:from>
+      <process:to type="query">params[1]</process:to>
+    </process:copy>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="assign2label" name="label" nodeType="label">
+    <location x="709" y="532"/>
+    <figSize height="20" width="166"/>
+    <node>assign2</node>
+  </nodes>
+  <nodes xsi:type="process:tSubprocess" description="" id="subprocess4" name="获取二级部门参与者" displayName="getParticipantsWithParamsExt" collapsed="false" type="subprocess">
+    <sourceConnections xsi:type="process:tLink" description="" id="link3" name="link3" displayName="link7" isDefault="true" type="transition">
+      <sourceNode>subprocess4</sourceNode>
+      <targetNode>switch2</targetNode>
+      <process:transitionCondition>
+        <process:simpleCondition operator="EQ">
+          <process:leftOperand type="query"/>
+          <process:rightOperand type="literal">1</process:rightOperand>
+        </process:simpleCondition>
+      </process:transitionCondition>
+    </sourceConnections>
+    <sourceConnections xsi:type="process:tLink" description="" id="link2" name="二级没人找一级" displayName="二级没人找一级" isDefault="false" type="transition">
+      <sourceNode>subprocess4</sourceNode>
+      <targetNode>assign2</targetNode>
+      <process:transitionCondition>
+        <process:simpleCondition operator="NULLOREMPTY">
+          <process:leftOperand type="query">parts</process:leftOperand>
+          <process:rightOperand type="literal">1</process:rightOperand>
+        </process:simpleCondition>
+      </process:transitionCondition>
+    </sourceConnections>
+    <targetConnections>link5</targetConnections>
+    <location x="1080" y="346"/>
+    <size height="27" width="27"/>
+    <nodeLabel>subprocess4label</nodeLabel>
+    <process:flow index="6" synchronization="true" transactionType="join" varArgs="false">
+      <process:partner type="literal">com.yd.soa.bpsclient.wf.WfParticipantsComm.getParticipantsWithParamsExt</process:partner>
+      <process:inputVariables>
+        <process:inputVariable id="0" name="processInst" type="query" value="com.eos.workflow.data.WFProcessInst" valueType="DataObject" pattern="reference">processInst</process:inputVariable>
+        <process:inputVariable id="1" name="activityInst" type="query" value="com.eos.workflow.data.WFActivityInst" valueType="DataObject" pattern="reference">activityInst</process:inputVariable>
+        <process:inputVariable id="2" name="auditComm" type="query" value="com.yd.soa.bpsclient.comm.auditcomm.AuditComm" valueType="DataObject" pattern="reference">auditComm</process:inputVariable>
+        <process:inputVariable id="3" name="partRule" type="literal" value="String" valueType="Primitive" pattern="reference">N_FZR</process:inputVariable>
+        <process:inputVariable id="4" name="wfconfig" type="expression" value="com.egivesoft.parts.partconfig.partconfig.DipWfparticipantconfig" valueType="DataObject" pattern="reference">null</process:inputVariable>
+        <process:inputVariable id="5" name="otherParams" type="query" value="java.lang.Object[]" valueType="Java" pattern="reference">params</process:inputVariable>
+      </process:inputVariables>
+      <process:outputVariables>
+        <process:outputVariable id="0" name="participants" type="query" value="com.eos.workflow.data.WFParticipant[]" valueType="DataObject">parts</process:outputVariable>
+      </process:outputVariables>
+    </process:flow>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="subprocess4label" name="label" nodeType="label">
+    <location x="1025" y="381"/>
+    <figSize height="20" width="136"/>
+    <node>subprocess4</node>
+  </nodes>
+  <nodes xsi:type="process:tSubprocess" description="" id="subprocess5" name="获取一级部门参与者" displayName="getParticipantsWithParamsExt" collapsed="false" type="subprocess">
+    <sourceConnections xsi:type="process:tLink" id="link7" name="link7" displayName="link12" isDefault="true" type="transition">
+      <sourceNode>subprocess5</sourceNode>
+      <targetNode>end1</targetNode>
+      <process:transitionCondition/>
+    </sourceConnections>
+    <targetConnections>link8</targetConnections>
+    <location x="1062" y="496"/>
+    <size height="27" width="27"/>
+    <nodeLabel>subprocess5label</nodeLabel>
+    <process:flow index="6" synchronization="true" transactionType="join" varArgs="false">
+      <process:partner type="literal">com.yd.soa.bpsclient.wf.WfParticipantsComm.getParticipantsWithParamsExt</process:partner>
+      <process:inputVariables>
+        <process:inputVariable id="0" name="processInst" type="query" value="com.eos.workflow.data.WFProcessInst" valueType="DataObject" pattern="reference">processInst</process:inputVariable>
+        <process:inputVariable id="1" name="activityInst" type="query" value="com.eos.workflow.data.WFActivityInst" valueType="DataObject" pattern="reference">activityInst</process:inputVariable>
+        <process:inputVariable id="2" name="auditComm" type="query" value="com.yd.soa.bpsclient.comm.auditcomm.AuditComm" valueType="DataObject" pattern="reference">auditComm</process:inputVariable>
+        <process:inputVariable id="3" name="partRule" type="literal" value="String" valueType="Primitive" pattern="reference">N_FZR</process:inputVariable>
+        <process:inputVariable id="4" name="wfconfig" type="expression" value="com.egivesoft.parts.partconfig.partconfig.DipWfparticipantconfig" valueType="DataObject" pattern="reference">null</process:inputVariable>
+        <process:inputVariable id="5" name="otherParams" type="query" value="java.lang.Object[]" valueType="Java" pattern="reference">params</process:inputVariable>
+      </process:inputVariables>
+      <process:outputVariables>
+        <process:outputVariable id="0" name="participants" type="query" value="com.eos.workflow.data.WFParticipant[]" valueType="DataObject">parts</process:outputVariable>
+      </process:outputVariables>
+    </process:flow>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="subprocess5label" name="label" nodeType="label">
+    <location x="1007" y="531"/>
+    <figSize height="20" width="136"/>
+    <node>subprocess5</node>
+  </nodes>
+  <nodes xsi:type="process:tSubprocess" description="" id="subprocess6" name="获取三级部门参与者" displayName="getParticipantsWithParamsExt" collapsed="false" type="subprocess">
+    <sourceConnections xsi:type="process:tLink" description="" id="link4" name="没人找二级" displayName="连接线" isDefault="false" type="transition">
+      <sourceNode>subprocess6</sourceNode>
+      <targetNode>assign1</targetNode>
+      <process:transitionCondition>
+        <process:simpleCondition operator="NULLOREMPTY">
+          <process:leftOperand type="query">parts</process:leftOperand>
+          <process:rightOperand type="literal">1</process:rightOperand>
+        </process:simpleCondition>
+      </process:transitionCondition>
+    </sourceConnections>
+    <sourceConnections xsi:type="process:tLink" description="" id="link6" name="link6" displayName="连接线" isDefault="true" type="transition">
+      <sourceNode>subprocess6</sourceNode>
+      <targetNode>switch1</targetNode>
+      <process:transitionCondition>
+        <process:simpleCondition operator="EQ">
+          <process:leftOperand type="query"/>
+          <process:rightOperand type="literal">1</process:rightOperand>
+        </process:simpleCondition>
+      </process:transitionCondition>
+    </sourceConnections>
+    <targetConnections>link0</targetConnections>
+    <location x="1063" y="240"/>
+    <size height="27" width="27"/>
+    <nodeLabel>subprocess6label</nodeLabel>
+    <process:flow index="6" synchronization="true" transactionType="join" varArgs="false">
+      <process:partner type="literal">com.yd.soa.bpsclient.wf.WfParticipantsComm.getParticipantsWithParamsExt</process:partner>
+      <process:inputVariables>
+        <process:inputVariable id="0" name="processInst" type="query" value="com.eos.workflow.data.WFProcessInst" valueType="DataObject" pattern="reference">processInst</process:inputVariable>
+        <process:inputVariable id="1" name="activityInst" type="query" value="com.eos.workflow.data.WFActivityInst" valueType="DataObject" pattern="reference">activityInst</process:inputVariable>
+        <process:inputVariable id="2" name="auditComm" type="query" value="com.yd.soa.bpsclient.comm.auditcomm.AuditComm" valueType="DataObject" pattern="reference">auditComm</process:inputVariable>
+        <process:inputVariable id="3" name="partRule" type="literal" value="String" valueType="Primitive" pattern="reference">N_FZR</process:inputVariable>
+        <process:inputVariable id="4" name="wfconfig" type="expression" value="com.egivesoft.parts.partconfig.partconfig.DipWfparticipantconfig" valueType="DataObject" pattern="reference">null</process:inputVariable>
+        <process:inputVariable id="5" name="otherParams" type="query" value="java.lang.Object[]" valueType="Java" pattern="reference">params</process:inputVariable>
+      </process:inputVariables>
+      <process:outputVariables>
+        <process:outputVariable id="0" name="participants" type="query" value="com.eos.workflow.data.WFParticipant[]" valueType="DataObject">parts</process:outputVariable>
+      </process:outputVariables>
+    </process:flow>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="subprocess6label" name="label" nodeType="label">
+    <location x="1008" y="275"/>
+    <figSize height="20" width="136"/>
+    <node>subprocess6</node>
+  </nodes>
+  <nodes xsi:type="process:tAssign" description="" id="assign3" name="设置三级部门参与者参数" displayName="赋值" collapsed="false" type="assign">
+    <sourceConnections xsi:type="process:tLink" id="link0" name="link0" displayName="link8" isDefault="true" type="transition">
+      <sourceNode>assign3</sourceNode>
+      <targetNode>subprocess6</targetNode>
+      <process:transitionCondition/>
+    </sourceConnections>
+    <sourceConnections xsi:type="process:tLink" description="" id="link15" name="二级角色" displayName="连接线" type="transition">
+      <sourceNode>assign3</sourceNode>
+      <targetNode>assign1</targetNode>
+      <process:transitionCondition>
+        <process:complexCondition>
+          <process:code>roleID.indexOf(&quot;YD_FZ_2BMFZR&quot;)!=-1</process:code>
+        </process:complexCondition>
+      </process:transitionCondition>
+    </sourceConnections>
+    <sourceConnections xsi:type="process:tLink" description="" id="link18" name="一级角色" displayName="连接线" type="transition">
+      <sourceNode>assign3</sourceNode>
+      <targetNode>assign2</targetNode>
+      <process:transitionCondition>
+        <process:complexCondition>
+          <process:code>roleID.indexOf(&quot;YD_FZ_1BMFZR&quot;)!=-1</process:code>
+        </process:complexCondition>
+      </process:transitionCondition>
+    </sourceConnections>
+    <targetConnections>link1</targetConnections>
+    <location x="782" y="240"/>
+    <size height="28" width="28"/>
+    <nodeLabel>assign3label</nodeLabel>
+    <process:copy>
+      <process:from type="literal" pattern="reference">YD_FZ_3BMFZR</process:from>
+      <process:to type="query">params[1]</process:to>
+    </process:copy>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="assign3label" name="label" nodeType="label">
+    <location x="713" y="276"/>
+    <figSize height="20" width="166"/>
+    <node>assign3</node>
+  </nodes>
+  <nodes xsi:type="process:tSubprocess" description="" id="subprocess0" name="queryrole" displayName="queryrole" type="subprocess">
+    <sourceConnections xsi:type="process:tLink" id="link17" name="link17" displayName="连接线" isDefault="true" type="transition">
+      <sourceNode>subprocess0</sourceNode>
+      <targetNode>switch0</targetNode>
+    </sourceConnections>
+    <targetConnections>link14</targetConnections>
+    <location x="525" y="346"/>
+    <size height="27" width="27"/>
+    <nodeLabel>subprocess0label</nodeLabel>
+    <process:flow index="1" synchronization="true" transactionType="join" varArgs="false">
+      <process:partner type="literal">com.yd.soa.bpsclient.role.role.queryrole</process:partner>
+      <process:inputVariables>
+        <process:inputVariable id="0" name="empid" type="query" value="String" valueType="Primitive" pattern="reference">auditComm/majorUserid</process:inputVariable>
+      </process:inputVariables>
+      <process:outputVariables>
+        <process:outputVariable id="0" name="role" type="query" value="String" valueType="Primitive">roleID</process:outputVariable>
+      </process:outputVariables>
+    </process:flow>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="subprocess0label" name="label" nodeType="label">
+    <location x="502" y="381"/>
+    <figSize height="20" width="72"/>
+    <node>subprocess0</node>
+  </nodes>
+  <nodes xsi:type="process:tSwitch" id="switch1" name="空操作1" displayName="空操作" type="switch">
+    <sourceConnections xsi:type="process:tLink" id="link9" name="link9" displayName="连接线" isDefault="true" type="transition">
+      <sourceNode>switch1</sourceNode>
+      <targetNode>end1</targetNode>
+    </sourceConnections>
+    <sourceConnections xsi:type="process:tLink" description="" id="link10" name="link10" displayName="连接线" type="transition">
+      <sourceNode>switch1</sourceNode>
+      <targetNode>assign1</targetNode>
+      <process:transitionCondition>
+        <process:simpleCondition operator="OBJEQ">
+          <process:leftOperand type="query">auditComm/majorUserid</process:leftOperand>
+          <process:rightOperand type="query">parts[1]/id</process:rightOperand>
+        </process:simpleCondition>
+      </process:transitionCondition>
+    </sourceConnections>
+    <targetConnections>link6</targetConnections>
+    <location x="1190" y="240"/>
+    <size height="28" width="28"/>
+    <nodeLabel>switch1label</nodeLabel>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="switch1label" name="label" nodeType="label">
+    <location x="1177" y="276"/>
+    <figSize height="20" width="55"/>
+    <node>switch1</node>
+  </nodes>
+  <nodes xsi:type="model:NodeElementLabel" id="switch2label" name="label" nodeType="label">
+    <location x="1150" y="382"/>
+    <figSize height="20" width="55"/>
+    <node>switch2</node>
+  </nodes>
+  <nodes xsi:type="process:tSwitch" id="switch2" name="空操作2" displayName="空操作" type="switch">
+    <sourceConnections xsi:type="process:tLink" id="link11" name="link11" displayName="连接线" isDefault="true" type="transition">
+      <sourceNode>switch2</sourceNode>
+      <targetNode>end1</targetNode>
+    </sourceConnections>
+    <sourceConnections xsi:type="process:tLink" description="" id="link19" name="link19" displayName="连接线" type="transition">
+      <bendPoint heightToEnd="-61" heightToStart="89" widthToEnd="247" widthToStart="-138"/>
+      <sourceNode>switch2</sourceNode>
+      <targetNode>assign2</targetNode>
+      <process:transitionCondition>
+        <process:simpleCondition operator="OBJEQ">
+          <process:leftOperand type="query">auditComm/majorUserid</process:leftOperand>
+          <process:rightOperand type="query">parts[1]/id</process:rightOperand>
+        </process:simpleCondition>
+      </process:transitionCondition>
+    </sourceConnections>
+    <targetConnections>link3</targetConnections>
+    <location x="1163" y="346"/>
+    <size height="28" width="28"/>
+    <nodeLabel>switch2label</nodeLabel>
+  </nodes>
+  <topRuler/>
+  <leftRuler/>
+  <process:info author="易鹤" createTime="2014-01-20 08:12:09" date="2014-01-20Z" description="查询部门负责人节点参与者" name="查询部门负责人节点参与者" version="6.1"/>
+  <process:variables>
+    <process:variable description="" historyStateLocation="client" isArray="false" name="roleID" primitiveType="String"/>
+    <process:variable description="" historyStateLocation="client" isArray="false" name="orgSeq" primitiveType="String"/>
+    <process:variable description="" historyStateLocation="client" isArray="true" name="params" primitiveType="String"/>
+  </process:variables>
+  <process:inputs varArgs="false">
+    <process:input description="" isArray="false" modelType="com.eos.workflow.data.WFProcessInst" name="processInst"/>
+    <process:input description="" isArray="false" modelType="com.eos.workflow.data.WFActivityInst" name="activityInst"/>
+    <process:input description="" isArray="false" modelType="com.yd.soa.bpsclient.comm.auditcomm.AuditComm" name="auditComm"/>
+    <process:input anyType="java.lang.Object" description="" isArray="true" name="otherParams"/>
+  </process:inputs>
+  <process:outputs>
+    <process:output description="" isArray="true" modelType="com.eos.workflow.data.WFParticipant" name="parts"/>
+  </process:outputs>
+  <process:extAttribute1>public</process:extAttribute1>
+  <process:transactionType>true</process:transactionType>
+</process:tBusinessLogic>
